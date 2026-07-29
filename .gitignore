@@ -1,0 +1,12 @@
+.DS_Store
+*.log
+.env
+.idea/
+.vscode/
+coverage/
+dist/
+bin/
+*.tfstate
+*.tfstate.*
+notes/kind-logs/
+kubeconfig*

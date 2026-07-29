@@ -1,0 +1,8 @@
+# Archived environment note
+
+This file records that the repository was initially scaffolded on macOS.
+The active learning environment is now Linux; do not use this file as the current baseline.
+
+Create the Linux baseline on the target machine with:
+
+    make doctor | tee notes/environment-baseline.txt
