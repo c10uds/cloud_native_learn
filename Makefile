@@ -2,7 +2,7 @@ SHELL := /bin/bash
 CLUSTER_NAME := cloud-native-lab
 KIND_CONFIG := labs/00-environment/kind-config.yaml
 
-.PHONY: help doctor bootstrap cluster-up cluster-down verify status
+.PHONY: help doctor bootstrap cluster-up cluster-down verify status validate labs
 
 help:
 	@echo 'Targets:'
@@ -12,6 +12,8 @@ help:
 	@echo '  make verify       Verify the Kubernetes cluster'
 	@echo '  make status       Show nodes, pods and cluster info'
 	@echo '  make cluster-down Delete the local kind cluster'
+	@echo '  make validate     Run repository static checks'
+	@echo '  make labs         Show the complete lab index'
 
 doctor:
 	@./scripts/doctor.sh
@@ -40,3 +42,9 @@ status:
 
 cluster-down:
 	@kind delete cluster --name $(CLUSTER_NAME)
+
+validate:
+	@./scripts/validate-repo.sh
+
+labs:
+	@cat labs/README.md

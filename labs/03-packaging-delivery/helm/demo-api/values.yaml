@@ -1,0 +1,36 @@
+replicaCount: 2
+
+image:
+  repository: cloud-native-demo
+  tag: v1
+  pullPolicy: Never
+
+serviceAccount:
+  create: true
+  name: ""
+
+service:
+  type: ClusterIP
+  port: 80
+
+config:
+  appVersion: helm-v1
+  readyDelay: 2s
+  failureRate: "0"
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 32Mi
+  limits:
+    cpu: 500m
+    memory: 128Mi
+
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 1
+
+podAnnotations:
+  prometheus.io/scrape: "true"
+  prometheus.io/port: "8080"
+  prometheus.io/path: /metrics

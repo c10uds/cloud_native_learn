@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: demo-api-config
+  namespace: demo
+data:
+  APP_VERSION: kubernetes-v1
+  READY_DELAY: 3s
+  FAILURE_RATE: "0"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: demo-api-secret
+  namespace: demo
+type: Opaque
+stringData:
+  DEMO_TOKEN: replace-in-local-environment

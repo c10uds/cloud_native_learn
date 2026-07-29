@@ -10,3 +10,7 @@ bin/
 *.tfstate.*
 notes/kind-logs/
 kubeconfig*
+.terraform/
+.terraform.lock.hcl
+*.tfplan
+notes/diagnostics-*/

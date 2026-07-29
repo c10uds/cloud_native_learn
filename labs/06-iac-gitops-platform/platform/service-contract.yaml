@@ -1,0 +1,23 @@
+apiVersion: platform.example.com/v1alpha1
+kind: ServiceContract
+metadata:
+  name: example-service
+spec:
+  owner: TODO-team
+  runtime: go
+  exposure: internal
+  dataClassification: internal
+  environments: [dev, staging, prod]
+  reliability:
+    availabilityTarget: "99.9"
+    latencyP95Milliseconds: 300
+  resources:
+    cpuRequest: 100m
+    memoryRequest: 128Mi
+  observability:
+    metrics: true
+    logs: structured
+    traces: true
+  links:
+    repository: TODO
+    runbook: TODO

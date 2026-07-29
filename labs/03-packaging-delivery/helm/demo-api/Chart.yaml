@@ -1,0 +1,6 @@
+apiVersion: v2
+name: demo-api
+description: Training chart for the cloud-native demo API
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

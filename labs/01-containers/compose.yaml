@@ -1,0 +1,24 @@
+services:
+  demo-api:
+    build:
+      context: .
+    image: cloud-native-demo:v1
+    container_name: cloud-native-demo
+    environment:
+      APP_VERSION: compose-v1
+      READY_DELAY: 2s
+    ports:
+      - "8080:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD", "/demo-api", "healthcheck"]
+      interval: 10s
+      timeout: 2s
+      retries: 3
+    restart: unless-stopped

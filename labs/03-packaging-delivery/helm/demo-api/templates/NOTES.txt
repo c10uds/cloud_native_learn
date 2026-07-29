@@ -1,0 +1,2 @@
+Use the following command to access the application:
+  kubectl port-forward service/{{ include "demo-api.fullname" . }} 8080:{{ .Values.service.port }}

@@ -1,0 +1,49 @@
+mode: deployment
+replicaCount: 1
+
+image:
+  repository: otel/opentelemetry-collector-contrib
+
+command:
+  name: otelcol-contrib
+
+config:
+  receivers:
+    prometheus:
+      config:
+        scrape_configs:
+          - job_name: demo-api
+            scrape_interval: 15s
+            static_configs:
+              - targets: ["demo-api.demo.svc.cluster.local:80"]
+    otlp:
+      protocols:
+        grpc: {}
+        http: {}
+  processors:
+    memory_limiter:
+      check_interval: 5s
+      limit_percentage: 80
+      spike_limit_percentage: 25
+    batch: {}
+  exporters:
+    debug:
+      verbosity: basic
+  service:
+    pipelines:
+      metrics:
+        receivers: [prometheus, otlp]
+        processors: [memory_limiter, batch]
+        exporters: [debug]
+      traces:
+        receivers: [otlp]
+        processors: [memory_limiter, batch]
+        exporters: [debug]
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi
+  limits:
+    cpu: 300m
+    memory: 256Mi

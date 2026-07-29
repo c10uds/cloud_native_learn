@@ -1,5 +1,7 @@
 # 阶段 0：基础与实验环境
 
+建议时间：2 周。实验入口：[`labs/00-environment`](../../labs/00-environment/README.md)。
+
 ## 第一周任务
 
 ### Day 1：建立 Linux 基线

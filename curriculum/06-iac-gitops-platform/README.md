@@ -1,11 +1,19 @@
-# 06-iac-gitops-platform
+# 阶段 6：IaC、GitOps 与平台工程
 
-本阶段的详细实验将在前一阶段验收通过后展开，以避免一次性堆积资料。
+建议时间：5 周。实验入口：[`labs/06-iac-gitops-platform`](../../labs/06-iac-gitops-platform/README.md)。
 
-当前请参考根目录 [ROADMAP.md](../../ROADMAP.md) 中的目标、项目与晋级门槛。
+## 学习顺序
 
-## 开始前检查
+1. OpenTofu state、plan、apply、drift 和模块；
+2. GitOps reconciliation、prune、self-heal 和回滚；
+3. Argo CD Application 与多环境晋级；
+4. Secret、策略和灾难恢复；
+5. Golden Path、平台契约、自服务与开发者体验。
 
-- [ ] 前一阶段 Explain / Build / Break-Fix / Operate 均通过
-- [ ] 已提交阶段复盘
-- [ ] 已列出本阶段最想解决的三个问题
+## 必须提交的证据
+
+- [ ] OpenTofu plan/apply/drift；
+- [ ] Argo CD 同步与 self-heal；
+- [ ] dev/staging/prod 晋级方案；
+- [ ] GitOps 灾难恢复 Runbook；
+- [ ] Golden Path 服务契约和用户反馈指标。

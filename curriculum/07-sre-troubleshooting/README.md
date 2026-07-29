@@ -1,11 +1,19 @@
-# 07-sre-troubleshooting
+# 阶段 7：SRE、性能与故障处理
 
-本阶段的详细实验将在前一阶段验收通过后展开，以避免一次性堆积资料。
+建议时间：4 周。实验入口：[`labs/07-sre-troubleshooting`](../../labs/07-sre-troubleshooting/README.md)。
 
-当前请参考根目录 [ROADMAP.md](../../ROADMAP.md) 中的目标、项目与晋级门槛。
+## 学习顺序
 
-## 开始前检查
+1. SLI、SLO、错误预算；
+2. 告警、燃烧率和 Incident Response；
+3. 负载、容量、HPA、PDB 和弹性；
+4. timeout、retry、backoff、限流与降级；
+5. 备份恢复、RPO/RTO、GameDay 和 Postmortem。
 
-- [ ] 前一阶段 Explain / Build / Break-Fix / Operate 均通过
-- [ ] 已提交阶段复盘
-- [ ] 已列出本阶段最想解决的三个问题
+## 必须提交的证据
+
+- [ ] SLO 与业务依据；
+- [ ] 容量测试和瓶颈分析；
+- [ ] 一次受控 GameDay；
+- [ ] 一份完整 Postmortem；
+- [ ] 已验证的 Runbook 与改进项闭环。

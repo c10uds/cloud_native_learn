@@ -1,0 +1,21 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+namePrefix: prod-
+replicas:
+  - name: demo-api
+    count: 3
+patches:
+  - target:
+      kind: Deployment
+      name: demo-api
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/envFrom
+        value:
+          - configMapRef:
+              name: demo-api-config
+      - op: add
+        path: /spec/template/metadata/labels/environment
+        value: production

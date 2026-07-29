@@ -1,11 +1,19 @@
-# 03-packaging-delivery
+# 阶段 3：打包与持续交付
 
-本阶段的详细实验将在前一阶段验收通过后展开，以避免一次性堆积资料。
+建议时间：4 周。实验入口：[`labs/03-packaging-delivery`](../../labs/03-packaging-delivery/README.md)。
 
-当前请参考根目录 [ROADMAP.md](../../ROADMAP.md) 中的目标、项目与晋级门槛。
+## 学习顺序
 
-## 开始前检查
+1. Helm Chart、template、values、helpers 和 release state；
+2. Kustomize base、overlay、patch 和 transformer；
+3. CI 的 test、lint、build、scan、publish；
+4. 滚动、蓝绿、金丝雀与回滚；
+5. 数据库迁移和向后兼容发布。
 
-- [ ] 前一阶段 Explain / Build / Break-Fix / Operate 均通过
-- [ ] 已提交阶段复盘
-- [ ] 已列出本阶段最想解决的三个问题
+## 必须提交的证据
+
+- [ ] Chart lint/render/install/test；
+- [ ] dev/prod overlay 差异说明；
+- [ ] CI 成功记录；
+- [ ] 一次失败升级和回滚；
+- [ ] 发布策略 ADR。
